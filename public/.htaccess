@@ -1,0 +1,37 @@
+# Clean URLs for Campus Hub (needs Apache mod_rewrite, which XAMPP enables by default).
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+RewriteEngine On
+
+# ---- 1. Old addresses move to the clean ones (only when opening a page, never form posts)
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+([^?\s]*?/)(?:public/)?index\.php[?\s]
+RewriteRule ^index\.php$ %1 [R=302,L]
+
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+([^?\s]*?/)(?:public/)?(?:login|register|verify|activities|borrowings)\.php[?\s]
+RewriteRule ^(login|register|verify|activities|borrowings)\.php$ %1$1 [R=302,L]
+
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+([^?\s]*?/)(?:public/)?resources\.php[?\s]
+RewriteRule ^resources\.php$ %1equipment [R=302,L]
+
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+([^?\s]*?/)(?:public/)?activity_form\.php[?\s]
+RewriteRule ^activity_form\.php$ %1activity-form [R=302,L]
+
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+([^?\s]*?/)(?:public/)?equipment_form\.php[?\s]
+RewriteRule ^equipment_form\.php$ %1equipment-form [R=302,L]
+
+# /public/something -> /something
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+([^?\s]*?/)public/([a-z-]*)[?\s]
+RewriteRule ^ %1%2 [R=302,L]
+
+# /login/ -> /login
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{THE_REQUEST} ^(?:GET|HEAD)\s+([^?\s]*[^/?\s])/+[?\s]
+RewriteRule /$ %1 [R=302,L]
+
+# ---- 2. Clean address -> the PHP file that does the work (the address bar does not change)
+RewriteRule ^(login|register|verify|logout|activities|borrow|borrowings|return)$ $1.php [L]
+RewriteRule ^equipment$ resources.php [L]
+RewriteRule ^equipment-form$ equipment_form.php [L]
+RewriteRule ^equipment-delete$ equipment_delete.php [L]
+RewriteRule ^activity-form$ activity_form.php [L]
+RewriteRule ^activity-action$ activity_action.php [L]
