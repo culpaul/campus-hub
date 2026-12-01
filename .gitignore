@@ -1,0 +1,7 @@
+# Passwords and logs: never upload these
+app/mail_config.php
+storage/*.log
+*.log
+*.sqlite
+__pycache__/
+*.zip
