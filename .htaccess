@@ -1,0 +1,5 @@
+# Project folder: quietly send every request into public/,
+# so the address does not need "/public".
+Options -Indexes -MultiViews
+RewriteEngine On
+RewriteRule ^(.*)$ public/$1 [L]
